@@ -10,6 +10,7 @@ const page = document.querySelector(".page");
 const mobileBar = document.querySelector(".mobile-bar");
 
 const homeSection = document.querySelector("#home");
+const aboutSection = document.querySelector("#about");
 const notFoundSection = document.querySelector("#not-found");
 const carouselSection = document.querySelector(".carousel");
 
@@ -65,12 +66,14 @@ function renderDeckEl(item) {
   deckElement.dataset.deckId = item._id;
   deckList.prepend(deckElement);
 }
+
 function showView(currentSection, display) {
   homeSection.style.display = "none";
   notFoundSection.style.display = "none";
   carouselSection.style.display = "none";
   deckSection.style.display = "none";
   newDeckSection.style.display = "none";
+  aboutSection.style.display = "none";
 
   currentSection.style.display = display;
 }
@@ -92,6 +95,10 @@ function renderCurrentView() {
     showView(homeSection, "block");
     mainContent.classList.remove("page__main-content_location_carousel");
     page.classList.remove("page_no-mobile-bar");
+  } else if (hash === "#about") {
+    showView(aboutSection, "block");
+    mainContent.classList.remove("page__main-content_location_carousel");
+    page.classList.add("page_no-mobile-bar");
   } else if (hash === "#new-deck-view" || hash === "#new-deck") {
     newDeckSection.hidden = false;
     showView(newDeckSection, "block");
