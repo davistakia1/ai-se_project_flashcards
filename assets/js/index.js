@@ -22,6 +22,16 @@ const deckPracticeButton = document.querySelector(
 const mainContent = document.querySelector(".page__main-content");
 const deckTemplate = document.querySelector("#deck-template");
 const deckList = document.querySelector("#home .gallery__list");
+/**
+ * Creates a deck preview with its title, card count, color, and link.
+ * Attaches a handler that deletes the deck from the server, cache, and page.
+ * @param {Object} item - The deck to display.
+ * @param {string} item._id - The deck's database ID.
+ * @param {string} item.name - The deck's name.
+ * @param {string} item.color - The deck's hexadecimal color.
+ * @param {Object[]} item.cards - The deck's cards.
+ * @returns {HTMLElement} The deck preview element.
+ */
 function createDeckEl(item) {
   const deckElement = deckTemplate.content
     .querySelector(".card")
@@ -60,13 +70,27 @@ function createDeckEl(item) {
 
   return deckElement;
 }
-
+/**
+ * Creates a deck preview, stores its ID on the element,
+ * and inserts it at the beginning of the home deck list.
+ * @param {Object} item - The deck to render.
+ * @param {string} item._id - The deck's database ID.
+ * @param {string} item.name - The deck's name.
+ * @param {string} item.color - The deck's hexadecimal color.
+ * @param {Object[]} item.cards - The deck's cards.
+ * @returns {void}
+ */
 function renderDeckEl(item) {
   const deckElement = createDeckEl(item);
   deckElement.dataset.deckId = item._id;
   deckList.prepend(deckElement);
 }
-
+/**
+ * Hides all view sections, then shows the selected section.
+ * @param {HTMLElement} currentSection - The section to show.
+ * @param {string} display - The CSS display value, such as "block" or "flex".
+ * @returns {void}
+ */
 function showView(currentSection, display) {
   homeSection.style.display = "none";
   notFoundSection.style.display = "none";
@@ -79,7 +103,12 @@ function showView(currentSection, display) {
 }
 
 const newDeckSection = document.querySelector("#new-deck-view");
-
+/**
+ * Displays the view matching the current URL hash and updates its layout.
+ * Uses cached decks for home, deck, and practice views.
+ * Shows the not-found view for unknown routes or missing decks.
+ * @returns {void}
+ */
 function renderCurrentView() {
   const hash = window.location.hash || "#home";
 

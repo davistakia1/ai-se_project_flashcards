@@ -4,11 +4,19 @@ import { fetchedDecks } from "./decks.js";
 const newDeckForm = document.querySelector("#new-deck-form");
 const submitBtn = newDeckForm.querySelector(".new-deck-view__submit-btn");
 const textarea = newDeckForm.querySelector(".new-deck-view__textarea");
-
+/**
+ * Enables the new-deck form's submit button.
+ * @returns {void}
+ */
 export function disableSubmitBtn() {
   submitBtn.disabled = false;
 }
-
+/**
+ * Converts a six-digit hexadecimal color to lowercase with a leading "#".
+ * Uses the default green for empty or invalid color strings.
+ * @param {string} value - The color string to normalize.
+ * @returns {string} The normalized color or "#64d583".
+ */
 function normalizeColor(value) {
   if (!value) {
     return "#64d583";
@@ -22,12 +30,20 @@ function normalizeColor(value) {
 
   return `#${hex.toLowerCase()}`;
 }
-
+/**
+ * Displays an error message in the error modal.
+ * @param {string|Error} message - The error message or error object to display.
+ * @returns {void}
+ */
 export function showError(message) {
   errorMessage.textContent = message;
   errorModal.classList.add("modal_visible");
 }
-
+/**
+ * Checks whether a deck name is a string between 2 and 80 characters.
+ * @param {*} name - The value to validate.
+ * @returns {string|null} The valid name, or null if validation fails.
+ */
 function validateName(name) {
   if (typeof name !== "string" || name.length < 2 || name.length > 80) {
     return null;
@@ -35,7 +51,11 @@ function validateName(name) {
 
   return name;
 }
-
+/**
+ * Parses a JSON string, returning null if parsing fails.
+ * @param {string} jsonString - The JSON text to parse.
+ * @returns {*} The parsed value, or null if parsing fails.
+ */
 function parseJSON(jsonString) {
   try {
     return JSON.parse(jsonString);
@@ -43,7 +63,13 @@ function parseJSON(jsonString) {
     return null;
   }
 }
-
+/**
+ * Prevents the default form submission and validates the deck input.
+ * Starts an API request to create the deck, then caches it and opens its view.
+ * Displays validation and API errors in the error modal.
+ * @param {SubmitEvent} e - The form submission event.
+ * @returns {void}
+ */
 function handleNewDeckSubmit(e) {
   e.preventDefault();
 

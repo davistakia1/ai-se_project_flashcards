@@ -1,5 +1,9 @@
 import { hexToString } from "./colors.js";
-
+/**
+ * Removes every CSS class containing "_color_" from an element.
+ * @param {Element} element - The element whose color classes should be removed.
+ * @returns {void}
+ */
 function removeColorClasses(element) {
   [...element.classList].forEach((className) => {
     if (className.includes("_color_")) {
@@ -7,7 +11,15 @@ function removeColorClasses(element) {
     }
   });
 }
-
+/**
+ * Displays a deck in practice mode, starting with its first question,
+ * and attaches handlers for flipping cards and navigating between them.
+ * @param {Object} deck - The deck to practice.
+ * @param {string} deck.name - The deck's name.
+ * @param {string} deck.color - The deck's hexadecimal color.
+ * @param {Array<{question: string, answer: string}>} deck.cards - A nonempty array of cards.
+ * @returns {void}
+ */
 function renderCarouselView(deck) {
   const carouselSection = document.querySelector(".carousel");
   const carouselTitle = document.querySelector(".carousel__title");
@@ -26,7 +38,11 @@ function renderCarouselView(deck) {
 
   let currentIndex = 0;
   let showingQuestion = true;
-
+  /**
+   * Updates the current card's text, color, and position indicator,
+   * and disables navigation buttons at the ends of the deck.
+   * @returns {void}
+   */
   function updateDisplay() {
     const currentCard = deck.cards[currentIndex];
 
@@ -44,22 +60,22 @@ function renderCarouselView(deck) {
     rightButton.disabled = currentIndex === deck.cards.length - 1;
   }
 
-  flipButton.addEventListener("click", () => {
+  flipButton.onclick = () => {
     showingQuestion = !showingQuestion;
     updateDisplay();
-  });
+  };
 
-  rightButton.addEventListener("click", () => {
+  rightButton.onclick = () => {
     currentIndex += 1;
     showingQuestion = true;
     updateDisplay();
-  });
+  };
 
-  leftButton.addEventListener("click", () => {
+  leftButton.onclick = () => {
     currentIndex -= 1;
     showingQuestion = true;
     updateDisplay();
-  });
+  };
   updateDisplay();
 }
 

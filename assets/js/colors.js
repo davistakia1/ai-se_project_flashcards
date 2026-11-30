@@ -16,6 +16,12 @@ const colorMap = {
  * @param {string} colorName
  * @returns a hexadecimal string
  */
+/**
+ * Converts a color name to its hexadecimal value.
+ * Returns the default color when the name is not found.
+ * @param {string} colorName - The color name to look up.
+ * @returns {string} The matching hexadecimal value or the default color.
+ */
 function stringToHex(colorName) {
   const color = colorMap[colorName];
 
@@ -28,6 +34,11 @@ function stringToHex(colorName) {
  *
  * @param {string} hexValue
  * @returns a color name string
+ */
+/**
+ * Finds the first color name whose hexadecimal value exactly matches the input.
+ * @param {string} hexValue - The hexadecimal color value to look up.
+ * @returns {string|null} The matching color name, or null if not found.
  */
 function hexToString(hexValue) {
   const colorString = Object.keys(colorMap).find((key) => {
@@ -42,6 +53,11 @@ function hexToString(hexValue) {
  * class list.
  *
  * @param {HTMLElement} element
+ */
+/**
+ * Removes every CSS class containing "_color_" from an HTML element.
+ * @param {HTMLElement} element - The element whose color classes should be removed.
+ * @returns {void}
  */
 function removeColorClasses(element) {
   [...element.classList].forEach((cls) => {
