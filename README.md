@@ -9,8 +9,13 @@ A flashcard application that allows users to study information using organized d
 - **Home View:** Displays available flashcard decks.
 - **Open Deck View:** Allows users to open a deck, view its flashcards, and practice using the carousel.
 - **Flashcard Carousel:** Allows users to flip cards to reveal answers and navigate between flashcards.
-- **Confirmation Modal:** Displays a confirmation dialog before deleting a deck or flashcard.
+
 - **Responsive Design:** Adapts the home, deck, and carousel views to smaller screens, including mobile devices.
+- **Create New Decks:** Choose a color and enter JSON containing a deck name and question-and-answer cards.
+- **Error Modal:** Displays messages for invalid JSON, validation errors, and failed API requests.
+- **Remote Database:** Uses a remote API to load, create, and delete decks. Saved changes persist after refreshing.
+- **About Page:** Explains the app and provides an example JSON format for creating decks.
+- **JSDoc Documentation:** All named JavaScript functions include descriptions, parameter types, and return types.
 
 ## Technologies used
 
