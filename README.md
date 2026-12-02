@@ -27,4 +27,4 @@ Check out [this site](https://davistakia1.github.io/ai-se_project_flashcards) on
 
 ## Project Pitch Video
 
-Check out [my Project Pitch video](https://www.loom.com/share/00993a878c0c4c0fa0cfbead50ccebb8), where I demonstrate Tech In A Flash, explain the technologies I used, and discuss challenges I faced while building the application.
+Check out [my Project Pitch video](https://www.loom.com/share/a2d43a6855864bdba509e5760fdb4ca8), where I demonstrate Tech In A Flash, explain the technologies I used, and discuss challenges I faced while building the application.
