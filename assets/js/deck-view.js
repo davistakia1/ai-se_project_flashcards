@@ -1,7 +1,9 @@
+import { hexToString, removeColorClasses } from "./colors.js";
 /**
  * Displays the deck's title and renders its cards.
  * @param {Object} deck - The deck to display.
  * @param {string} deck.name - The deck's name.
+ * @param {string} deck.color - The deck's hexadecimal color.
  * @param {Array<{question: string, answer: string}>} deck.cards - The deck's cards.
  * @returns {void}
  */
@@ -25,6 +27,9 @@ export function renderDeckView(deck) {
     const cardElement = cardTemplate.content
       .querySelector(".card")
       .cloneNode(true);
+    removeColorClasses(cardElement);
+    const colorName = hexToString(deck.color);
+    cardElement.classList.add(`card_color_${colorName}`);
     cardElement.querySelector(".card__title").textContent = cardData.question;
     let showingQuestion = true;
     const deleteBtn = cardElement.querySelector(".card__btn_type_delete");

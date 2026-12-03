@@ -183,7 +183,6 @@ document.addEventListener("DOMContentLoaded", () => {
   getDecks()
     .then((decks) => {
       fetchedDecks.push(...decks);
-      decks.forEach(renderDeckEl);
     })
     .catch(showError)
     .finally(() => {
